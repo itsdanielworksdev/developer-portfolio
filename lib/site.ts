@@ -34,7 +34,7 @@ export const footerLinks = [
  * the Resume section shows a placeholder instead of a download button.
  */
 export const resume: { fileUrl: string | null } = {
-  fileUrl: null,
+  fileUrl: '/daniel-peter-cv.pdf',
 }
 
 /** Section anchors only resolve on the home page, so other routes link back to `/#section`. */

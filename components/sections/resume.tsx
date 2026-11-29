@@ -23,7 +23,7 @@ export function Resume() {
             id="resume-heading"
             eyebrow="Resume"
             title="Resume / CV"
-            description="A summary of my focus and core technologies. A full, downloadable CV will be added here."
+            description="A summary of my focus and core technologies. Download the full CV as a PDF."
           />
           <dl className="mt-10 divide-y divide-border border-y border-border">
             {highlights.map((item) => (
