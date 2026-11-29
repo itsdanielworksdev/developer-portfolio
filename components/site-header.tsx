@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
-import { navLinks, sectionHref, site } from '@/lib/site'
+import { Download, Menu, X } from 'lucide-react'
+import { navLinks, resume, sectionHref, site } from '@/lib/site'
 import { buttonVariants } from '@/components/ui/button'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { cn } from '@/lib/utils'
@@ -102,6 +102,19 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
+          {resume.fileUrl && (
+            <a
+              href={resume.fileUrl}
+              download
+              className={cn(
+                buttonVariants({ variant: 'outline' }),
+                'hidden h-10 rounded-full px-5 lg:inline-flex',
+              )}
+            >
+              <Download className="size-4" aria-hidden="true" />
+              Download CV
+            </a>
+          )}
           <a
             href={href('#contact')}
             className={cn(
@@ -156,6 +169,19 @@ export function SiteHeader() {
               Contact Me
             </a>
           </li>
+          {resume.fileUrl && (
+            <li>
+              <a
+                href={resume.fileUrl}
+                download
+                onClick={() => setOpen(false)}
+                className={cn(buttonVariants({ variant: 'outline' }), 'h-11 w-full rounded-full text-base')}
+              >
+                <Download className="size-4" aria-hidden="true" />
+                Download CV
+              </a>
+            </li>
+          )}
         </ul>
       </div>
     </header>

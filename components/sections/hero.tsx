@@ -1,7 +1,7 @@
-import { ArrowDown, ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowRight, Download } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { CodeWindow } from '@/components/code-window'
-import { site } from '@/lib/site'
+import { resume, site } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 export function Hero() {
@@ -61,6 +61,19 @@ export function Hero() {
             >
               Contact Me
             </a>
+            {resume.fileUrl && (
+              <a
+                href={resume.fileUrl}
+                download
+                className={cn(
+                  buttonVariants({ variant: 'ghost' }),
+                  'h-12 rounded-full px-6 text-base',
+                )}
+              >
+                <Download className="size-4" aria-hidden="true" />
+                Download CV
+              </a>
+            )}
           </div>
         </div>
 
